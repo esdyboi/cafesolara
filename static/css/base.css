@@ -1,0 +1,10 @@
+h1 {
+    color: red;
+    font-size: 60px;
+    border: 2px solid green;
+}
+
+.mylogo {
+    height:300px;
+    weight: auto;
+}
