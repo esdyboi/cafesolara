@@ -1,17 +1,18 @@
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <title>CafeSolara</title>
 
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
 </head>
-  <body>
-     {% include 'app/navbar.html' %}
-     {% block content %}
-      <!--pages-->
-     {% endblock content %}
-   <script src="{% static 'js/base.js' %}"></script>
-  </body>
+<body>
+
+    {% include 'app/navbar.html' %}
+
+    {% block content %}{% endblock %}
+
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
 </html>

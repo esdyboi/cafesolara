@@ -1,5 +1,20 @@
-{% extends 'app/base.html' %}
-
+{% load static %}
 {% block content %}
-      <h1>This is about page!</h1>
-{% endblock content %}
+<title>About</title>
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+<section class="about-section">
+    <div class="about-container">
+        <div class="about-text">
+            <h2>CafeSolara</h2>
+            <p>
+                Cafe Solara is a web-based café project inspired by the everyday coffee culture of Filipinos. In the Philippines, coffee is more than just a beverage; it is a daily habit that fuels work, social interaction, and relaxation. The concept “Filipinos want coffee every day” reflects how deeply coffee is embedded in daily life.
+            </p>
+            <p>
+                This project aims to create a website that represents a modern café while highlighting the constant demand for coffee among Filipinos. The Cafe Solara website will showcase the café’s brand, menu, and atmosphere, providing users with easy access to information and a digital space that connects coffee with Filipino lifestyle. Through this platform, Cafe Solara promotes coffee not just as a product, but as an essential part of everyday living.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,82 @@
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px 25px;
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-container h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #2b1d0e;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-container input {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.btn-auth {
+    background-color: #6b4f2c;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-auth:hover {
+    background-color: #543a1f;
+}
+
+.btn-cancel {
+    background-color: #ccc;
+    color: #2b1d0e;
+    margin-top: 10px;
+}
+
+.redirect-text {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.redirect-text a {
+    color: #6b4f2c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.redirect-text a:hover {
+    text-decoration: underline;
+}
+
+.messages p {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.messages p.error {
+    background-color: #ffe6e6;
+    color: #cc0000;
+}
+
+.messages p.success {
+    background-color: #e6ffe6;
+    color: #009900;
+}

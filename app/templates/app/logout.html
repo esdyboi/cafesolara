@@ -1,0 +1,12 @@
+
+{% load static %}
+
+{% block content %}
+<!--logout pre-->
+<div class="auth-container">
+    <h2>Logout</h2>
+    <p>Are you sure you want to logout?</p>
+    <a href="{% url 'logout' %}" class="btn-auth">Yes, Logout</a>
+    <a href="{% url 'home' %}" class="btn-auth btn-cancel">Cancel</a>
+</div>
+{% endblock content %}

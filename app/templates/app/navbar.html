@@ -1,4 +1,93 @@
-    <header>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'about' %}">About</a>
-    </header>
+{% load static %}
+<nav class="navbar">
+    <style>
+    /* ===== NAVBAR ===== */
+    .navbar {
+        display: flex;
+        justify-content: space-between; /* logo left, links right */
+        align-items: center;
+        padding: 16px 40px;
+        background-color: #2b1d0e;
+        flex-wrap: wrap; /* para mobile responsive */
+    }
+
+    .logo a {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;       /* side by side */
+        align-items: center;
+        gap: 25px;           /* space between links */
+        margin: 0;           /* remove default margin */
+        padding: 0;          /* remove default padding */
+    }
+
+    .nav-links li {
+        margin: 0;           /* remove extra list item spacing */
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 16px;
+        transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        color: #ffcc80;
+    }
+
+    .btn-nav {
+        padding: 6px 14px;
+        background: #c49a6c;
+        border-radius: 6px;
+        color: #2b1d0e;
+        font-weight: bold;
+    }
+
+    .btn-nav-outline {
+        padding: 6px 14px;
+        border: 1px solid #c49a6c;
+        border-radius: 6px;
+        color: #c49a6c;
+    }
+
+    .welcome {
+        color: #ffcc80;
+        font-weight: 600;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .nav-links {
+            flex-direction: column;  /* pababa ang links */
+            gap: 15px;               /* spacing pababa */
+            width: 100%;             /* full width sa mobile */
+            margin-top: 10px;
+        }
+    }
+    </style>
+
+    <div class="logo">
+        <a href="{% url 'home' %}">CafeSolara</a>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'menu' %}">Menu</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'details' %}">Find Us</a></li>
+
+        {% if user.is_authenticated %}
+            <li class="welcome">Hello, {{ user.username }}</li>
+            <li><a href="{% url 'logout' %}" class="btn-nav">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'login' %}" class="btn-nav">Login</a></li>
+            <li><a href="{% url 'register' %}" class="btn-nav-outline">Register</a></li>
+        {% endif %}
+    </ul>
+</nav>

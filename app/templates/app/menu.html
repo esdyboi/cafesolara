@@ -1,0 +1,42 @@
+{% load static %}
+{% block content %}
+<title>Menu</title>
+<link rel="stylesheet" href="{% static 'css/menu.css' %}">
+<script src="{% static 'js/menu.js' %}"></script>
+
+<section class="menu-section">
+    <h2 class="menu-title">Our Coffee Menu</h2>
+
+    <div class="menu-grid">
+        {% for product in products %}
+        <div class="menu-card coffee-order">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p>₱{{ product.price }}</p>
+            <div class="quantity-control">
+                <button class="decrease">-</button>
+                <span class="quantity">0</span>
+                <button class="increase">+</button>
+            </div>
+            <button class="btn btn-add">Add to Cart</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="menu-back bottom-back">
+        <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+    </div>
+
+    <div id="cart-sidebar">
+        <h3>Your Cart</h3>
+        <ul id="cart-items"></ul>
+        <p id="cart-total">Total: ₱0</p>
+        <button id="checkout-btn">Proceed to Payment</button>
+    </div>
+</section>
+{% endblock %}
